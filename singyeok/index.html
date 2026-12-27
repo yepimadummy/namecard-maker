@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신격격리구역 네임카드 메이커</title>
+<link rel="preload" href="img/halo.webp" as="fetch" crossorigin>
+<meta name="description" content="연구원과 인외 네임카드를 만들어 WebP나 PNG로 저장하세요.">
+<meta name="theme-color" content="#141b1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 37'%3E%3Cpath fill='%23141b1f' d='M0 0h37v37H0z'/%3E%3Cpath fill='%23f1f2ec' d='M7 28 18.500 8 30 28H25.500L18.500 16 11.500 28Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>신격격리구역 <span>네임카드 메이커</span></h1>
+  <button id="reset" type="button">새로 만들기</button>
+</header>
+<main>
+  <section id="stage" aria-label="미리보기">
+    <div id="board"></div>
+    <p id="msg" role="status"></p>
+  </section>
+  <form id="form" autocomplete="off">
+    <fieldset class="seg"><legend>소속</legend>
+      <label><input type="radio" name="type" value="staff"><span>연구원</span></label>
+      <label><input type="radio" name="type" value="entity"><span>인외</span></label>
+    </fieldset>
+
+    <fieldset><legend>일러스트</legend>
+      <div class="row"><button type="button" id="pick" class="go">이미지 선택</button><button type="button" id="unpick" hidden>예시로 되돌리기</button></div>
+      <p class="hint" id="imgHint">배경이 투명한 PNG가 가장 잘 어울려요. 이미지는 어디에도 업로드되지 않고 이 브라우저에만 저장돼요.</p>
+      <div id="imgTools" hidden>
+        <label class="chk" id="cutRow"><input type="checkbox" data-k="cut"> 단색 배경 지우기</label>
+        <label id="tolRow">지우는 정도<input type="range" min="4" max="120" data-k="tol"></label>
+        <label>크기<input type="range" min="25" max="300" data-k="zoom"></label>
+        <div class="row"><button type="button" id="flip">좌우 반전</button><button type="button" id="center">위치 초기화</button></div>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>이름</legend>
+      <label>한글<input data-k="ko" maxlength="12"></label>
+      <label>영문<input data-k="en" maxlength="14" lang="en" autocapitalize="characters" spellcheck="false"></label>
+    </fieldset>
+
+    <fieldset><legend>프로필</legend>
+      <label><span id="l1"></span><input data-k="v1" maxlength="24"></label>
+      <label><span id="l2"></span><input data-k="v2" maxlength="20"></label>
+      <label><span id="l3"></span><input data-k="v3" maxlength="26"></label>
+    </fieldset>
+
+    <fieldset><legend>시그니처 색상</legend>
+      <div id="sw" role="group" aria-label="추천 색상"></div>
+      <label class="col">직접 고르기<input type="color" data-k="accent"></label>
+    </fieldset>
+
+    <details id="adv"><summary>고급 설정 <span>일본어 문구, 큰 한자, 배경 무늬</span></summary>
+      <p class="hint">그대로 둬도 카드가 완성돼요. 가타카나는 한글 이름에 맞춰 자동으로 바뀌어요.</p>
+      <label for="jp">가타카나</label>
+      <div class="row in"><input id="jp" data-k="jp" maxlength="24" lang="ja"><button type="button" id="toKana">자동으로</button></div>
+      <label>큰 한자<select id="kanjiPick"></select></label>
+      <label>직접 입력 (4자까지)<input data-k="kanji" maxlength="4" lang="ja"></label>
+      <label>오른쪽 세로 문구<input data-k="cap" maxlength="18" lang="ja"></label>
+      <label>무늬<select data-k="motif"></select></label>
+    </details>
+  </form>
+</main>
+<footer>
+  <select id="fmt" aria-label="파일 형식"><option value="webp">WebP</option><option value="png">PNG</option></select>
+  <select id="px" aria-label="이미지 크기"><option value="1">1700 × 800</option><option value="2">3400 × 1600</option></select>
+  <button id="save" type="button" class="go">저장</button>
+</footer>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+<dialog id="done"><p>저장되지 않았다면 이미지를 길게 눌러 저장하세요.</p><img alt="완성된 네임카드"><button type="button" class="go">닫기</button></dialog>
+<noscript>이 사이트는 JavaScript를 켜야 쓸 수 있어요.</noscript>
+<script src="motifs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
